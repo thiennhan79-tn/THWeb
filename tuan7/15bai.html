@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>15 Bài tập JQuery + Regex</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        .bai {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        input,
+        textarea,
+        button {
+            padding: 7px;
+            margin: 5px 0;
+        }
+
+        .ok {
+            border: 2px solid green;
+        }
+
+        .error {
+            border: 2px solid red;
+        }
+
+        .green {
+            color: green;
+        }
+
+        .red {
+            color: red;
+        }
+
+        .orange {
+            color: orange;
+        }
+
+        .strength {
+            height: 12px;
+            background: #ddd;
+            margin: 8px 0;
+        }
+
+        .bar {
+            height: 12px;
+            width: 0%;
+        }
+
+        mark {
+            background: yellow;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 8px;
+        }
+
+        li {
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>15 BÀI TẬP JQUERY + REGEX</h1>
+
+    <div class="bai">
+        <h3>Bài 1: Kiểm tra mã sinh viên</h3>
+        <input type="text" id="b1" placeholder="Mã sinh viên">
+        <p id="r1"></p>
+    </div>
+
+
+    <div class="bai">
+        <h3>Bài 2: Ô chỉ cho nhập số</h3>
+        <input type="text" id="b2" placeholder="Số lượng">
+        <p id="r2"></p>
+    </div>
+
+
+    <div class="bai">
+        <h3>Bài 3: Kiểm tra số điện thoại và email</h3>
+        <input type="text" id="phone3" placeholder="Số điện thoại">
+        <p id="rp3"></p>
+
+        <input type="text" id="email3" placeholder="Email">
+        <p id="re3"></p>
+
+        <button id="send3" disabled>Gửi</button>
+    </div>
+
+    <div class="bai">
+        <h3>Bài 4: Chuẩn hóa họ tên</h3>
+        <input type="text" id="b4" placeholder="Họ tên">
+    </div>
+
+
+    <div class="bai">
+        <h3>Bài 5: Định dạng tiền và tính tổng</h3>
+        <input type="text" id="money51" placeholder="Tiền sách">
+        <br>
+        <input type="text" id="money52" placeholder="Phí ship">
+        <h4 id="total5">Tổng cộng: 0</h4>
+    </div>
+
+    <div class="bai">
+        <h3>Bài 6: Định dạng số điện thoại</h3>
+        <input type="text" id="b6" placeholder="Số điện thoại">
+        <p id="r6"></p>
+    </div>
+
+
+    <div class="bai">
+        <h3>Bài 7: Ngày sinh dd/mm/yyyy</h3>
+        <input type="text" id="b7" placeholder="Ngày sinh">
+        <p id="r7"></p>
+    </div>
+
+    <div class="bai">
+        <h3>Bài 8: Độ mạnh mật khẩu</h3>
+        <input type="password" id="b8" placeholder="Mật khẩu">
+        <button id="eye8">👁</button>
+
+        <ul id="criteria8">
+            <li>Ít nhất 8 ký tự</li>
+            <li>Có chữ thường</li>
+            <li>Có chữ hoa</li>
+            <li>Có chữ số</li>
+            <li>Có ký tự đặc biệt</li>
+        </ul>
+
+        <div class="strength">
+            <div class="bar" id="bar8"></div>
+        </div>
+        <p id="r8"></p>
+    </div>
+
+
+    <div class="bai">
+        <h3>Bài 9: Tô sáng từ khóa</h3>
+        <p id="text9">
+            JQuery là thư viện JavaScript. Regex giúp kiểm tra và xử lý chuỗi.
+            Học JQuery và Regex giúp lập trình web dễ dàng hơn.
+        </p>
+
+        <input type="text" id="search9" placeholder="Nhập từ khóa">
+        <p id="r9"></p>
+    </div>
+
+    <div class="bai">
+        <h3>Bài 10: Trích xuất thông tin</h3>
+        <textarea id="b10" rows="4"
+            cols="60">Liên hệ a.b@mail.com, c_d@x.edu.vn hoặc 0912 345 678, +84 987654321. #jQuery #Regex_2026</textarea>
+        <br>
+        <button id="btn10">Trích xuất</button>
+        <div id="r10"></div>
+    </div>
+
+
+    <div class="bai">
+        <h3>Bài 11: Lọc bảng bằng Regex</h3>
+        <input type="text" id="search11" placeholder="Tìm kiếm">
+        <label>
+            <input type="checkbox" id="regex11"> Dùng Regex
+        </label>
+        <p id="r11" class="red"></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Họ tên</th>
+                    <th>Lớp</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody id="table11">
+                <tr>
+                    <td>SV001</td>
+                    <td>Nguyễn Văn An</td>
+                    <td>CNTT1</td>
+                    <td>an@gmail.com</td>
+                </tr>
+                <tr>
+                    <td>SV002</td>
+                    <td>Trần Thị Bình</td>
+                    <td>CNTT2</td>
+                    <td>binh@gmail.com</td>
+                </tr>
+                <tr>
+                    <td>SV003</td>
+                    <td>Lê Văn Cường</td>
+                    <td>CNTT1</td>
+                    <td>cuong@gmail.com</td>
+                </tr>
+                <tr>
+                    <td>SV004</td>
+                    <td>Phạm Thị Dung</td>
+                    <td>HTTT1</td>
+                    <td>dung@gmail.com</td>
+                </tr>
+                <tr>
+                    <td>SV005</td>
+                    <td>Hoàng Văn Em</td>
+                    <td>CNTT3</td>
+                    <td>em@gmail.com</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <div class="bai">
+        <h3>Bài 12: Che thông tin nhạy cảm</h3>
+        <textarea id="b12" rows="3"
+            cols="60">Khách hàng: tien.nguyen@gmail.com, số điện thoại 0912345678, mã SV 20511200011.</textarea>
+        <br>
+        <button id="btn12">Ẩn thông tin</button>
+    </div>
+
+
+    <div class="bai">
+        <h3>Bài 13: Tạo slug tiếng Việt</h3>
+        <input type="text" id="b13" placeholder="Tiêu đề bài viết">
+        <p>Slug: <span id="slug13"></span></p>
+        <button id="copy13">Sao chép</button>
+    </div>
+
+    <div class="bai">
+        <h3>Bài 14: Phân tích đơn hàng</h3>
+        <textarea id="b14" rows="6" cols="60">Đắc Nhân Tâm x 2 - 120.000đ
+Nhà Giả Kim x1 - 89.000đ
+dòng lỗi này
+Tư Duy Nhanh và Chậm x 3 - 150.000đ</textarea>
+        <br>
+        <button id="btn14">Phân tích</button>
+        <div id="r14"></div>
+    </div>
+
+    <div class="bai">
+        <h3>Bài 15: Form đăng ký tổng hợp</h3>
+
+        <form id="form15">
+            <input type="text" id="sv15" placeholder="Mã sinh viên">
+            <p id="rsv15"></p>
+
+            <input type="text" id="name15" placeholder="Họ tên">
+            <p id="rn15"></p>
+
+            <input type="text" id="email15" placeholder="Email">
+            <p id="re15"></p>
+
+            <input type="text" id="phone15" placeholder="Số điện thoại">
+            <p id="rp15"></p>
+
+            <input type="password" id="pass15" placeholder="Mật khẩu">
+            <p id="rpass15"></p>
+            <p id="strength15"></p>
+
+            <input type="password" id="repass15" placeholder="Nhập lại mật khẩu">
+            <p id="rr15"></p>
+
+            <button type="submit" id="register15" disabled>Đăng ký</button>
+        </form>
+
+        <p id="success15" class="green"></p>
+    </div>
+
+
+    <script>
+
+        $("#b1").on("input", function () {
+            var pattern = /^\d{10}$/;
+            var str = $(this).val();
+
+            if (str === "") {
+                $(this).removeClass("ok error");
+                $("#r1").text("");
+            }
+            else if (pattern.test(str)) {
+                $(this).removeClass("error").addClass("ok");
+                $("#r1").text("✓ Hợp lệ").css("color", "green");
+            }
+            else {
+                $(this).removeClass("ok").addClass("error");
+                $("#r1").text("Mã SV gồm đúng 10 chữ số").css("color", "red");
+            }
+        });
+
+
+        $("#b2").on("input", function () {
+            var old = $(this).val();
+            var value = old.replace(/\D/g, "");
+            var count = old.length - value.length;
+
+            $(this).val(value);
+
+            $("#r2").text(count > 0
+                ? "Đã loại bỏ " + count + " ký tự không hợp lệ"
+                : "");
+        });
+
+
+        function checkPhone3() {
+            var pattern = /^(0|\+84)[35789]\d{8}$/;
+            var str = $("#phone3").val();
+
+            if (!pattern.test(str)) {
+                $("#rp3").text("Số điện thoại không hợp lệ").css("color", "red");
+                return false;
+            }
+
+            $("#rp3").text("Hợp lệ").css("color", "green");
+            return true;
+        }
+
+        function checkEmail3() {
+            var pattern = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+            var str = $("#email3").val();
+
+            if (!pattern.test(str)) {
+                $("#re3").text("Email không hợp lệ").css("color", "red");
+                return false;
+            }
+
+            $("#re3").text("Hợp lệ").css("color", "green");
+            return true;
+        }
+
+        $("#phone3, #email3").on("blur", function () {
+            if (this.id === "phone3") checkPhone3();
+            else checkEmail3();
+
+            $("#send3").prop("disabled",
+                !(checkPhone3() && checkEmail3()));
+        });
+
+        $("#b4").on("blur", function () {
+            var str = $(this).val().toLowerCase().trim();
+            str = str.replace(/\s+/g, " ");
+
+            str = str.replace(/\p{Ll}/gu, function (char, index) {
+                if (index === 0 || str[index - 1] === " ") {
+                    return char.toLocaleUpperCase("vi-VN");
+                }
+                return char;
+            });
+
+            $(this).val(str);
+        });
+
+
+        function formatMoney(value) {
+            value = value.replace(/\D/g, "");
+            return value.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function numberMoney(value) {
+            return Number(value.replace(/\./g, "")) || 0;
+        }
+
+        $("#money51, #money52").on("input", function () {
+            var value = formatMoney($(this).val());
+            $(this).val(value);
+
+            var a = numberMoney($("#money51").val());
+            var b = numberMoney($("#money52").val());
+
+            $("#total5").text("Tổng cộng: " + formatMoney(String(a + b)));
+        });
+
+
+        $("#b6").on("input", function () {
+            var str = $(this).val().replace(/\D/g, "").slice(0, 10);
+
+            var phone = str.replace(/^(\d{4})(\d{0,3})(\d{0,3})$/, function (match, a, b, c) {
+                return a + (b ? " " + b : "") + (c ? " " + c : "");
+            });
+
+            $(this).val(phone);
+
+            var pattern = /^0[35789]\d{8}$/;
+            if (str.length === 10 && pattern.test(str)) {
+                $(this).removeClass("error").addClass("ok");
+                $("#r6").text("Số điện thoại hợp lệ").css("color", "green");
+            }
+            else if (str.length === 10) {
+                $(this).removeClass("ok").addClass("error");
+                $("#r6").text("Số điện thoại không hợp lệ").css("color", "red");
+            }
+            else {
+                $(this).removeClass("ok error");
+                $("#r6").text("");
+            }
+        });
+
+
+        $("#b7").on("input", function () {
+            var str = $(this).val().replace(/\D/g, "").slice(0, 8);
+
+            if (str.length > 4) {
+                str = str.slice(0, 2) + "/" + str.slice(2, 4) + "/" + str.slice(4);
+            }
+            else if (str.length > 2) {
+                str = str.slice(0, 2) + "/" + str.slice(2);
+            }
+
+            $(this).val(str);
+
+            if (str.length === 10) {
+                var pattern = /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+                var match = pattern.exec(str);
+                var valid = false;
+
+                if (match) {
+                    var parts = str.split("/");
+                    var d = Number(parts[0]);
+                    var m = Number(parts[1]);
+                    var y = Number(parts[2]);
+
+                    var date = new Date(y, m - 1, d);
+
+                    valid = date.getFullYear() === y &&
+                        date.getMonth() === m - 1 &&
+                        date.getDate() === d;
+                }
+
+                $("#r7").text(valid ? "Ngày hợp lệ" : "Ngày không hợp lệ")
+                    .css("color", valid ? "green" : "red");
+            }
+            else {
+                $("#r7").text("");
+            }
+        });
+
+
+        $("#b8").on("input", function () {
+            var str = $(this).val();
+
+            var checks = [
+                /.{8,}/.test(str),
+                /[a-z]/.test(str),
+                /[A-Z]/.test(str),
+                /\d/.test(str),
+                /[^a-zA-Z0-9]/.test(str)
+            ];
+
+            var count = 0;
+
+            $("#criteria8 li").each(function (i) {
+                if (checks[i]) {
+                    $(this).text("✅ " + [
+                        "Ít nhất 8 ký tự",
+                        "Có chữ thường",
+                        "Có chữ hoa",
+                        "Có chữ số",
+                        "Có ký tự đặc biệt"
+                    ][i]);
+                    count++;
+                }
+                else {
+                    $(this).text("❌ " + [
+                        "Ít nhất 8 ký tự",
+                        "Có chữ thường",
+                        "Có chữ hoa",
+                        "Có chữ số",
+                        "Có ký tự đặc biệt"
+                    ][i]);
+                }
+            });
+
+            $("#bar8").css("width", count * 20 + "%");
+
+            if (count <= 2) {
+                $("#bar8").css("background", "red");
+                $("#r8").text("Yếu").css("color", "red");
+            }
+            else if (count <= 4) {
+                $("#bar8").css("background", "orange");
+                $("#r8").text("Trung bình").css("color", "orange");
+            }
+            else {
+                $("#bar8").css("background", "green");
+                $("#r8").text("Mạnh").css("color", "green");
+            }
+        });
+
+        $("#eye8").on("click", function () {
+            var input = $("#b8");
+            input.attr("type", input.attr("type") === "password" ? "text" : "password");
+        });
+
+
+        var original9 = $("#text9").text();
+
+        $("#search9").on("input", function () {
+            var keyword = $(this).val();
+
+            if (keyword === "") {
+                $("#text9").text(original9);
+                $("#r9").text("");
+                return;
+            }
+
+            var escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            var pattern = new RegExp("(" + escaped + ")", "gi");
+            var matches = original9.match(pattern);
+
+            $("#text9").html(
+                original9.replace(pattern, "<mark>$1</mark>")
+            );
+
+            $("#r9").text("Tìm thấy " + (matches ? matches.length : 0) + " kết quả");
+        });
+
+
+        $("#btn10").on("click", function () {
+            var str = $("#b10").val();
+
+            var emails = str.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || [];
+
+            var phones = str.match(/(?:\+84|0)[35789](?:[\s.-]?\d){8}/g) || [];
+
+            var hashtags = str.match(/#[\p{L}\p{N}_]+/gu) || [];
+
+            emails = [...new Set(emails)];
+            phones = [...new Set(phones)];
+            hashtags = [...new Set(hashtags)];
+
+            function showList(title, arr) {
+                return "<h4>" + title + " (" + arr.length + ")</h4><ul>" +
+                    arr.map(x => "<li>" + x + "</li>").join("") +
+                    "</ul>";
+            }
+
+            $("#r10").html(
+                showList("Email", emails) +
+                showList("Số điện thoại", phones) +
+                showList("Hashtag", hashtags)
+            );
+        });
+
+
+        function filter11() {
+            var keyword = $("#search11").val();
+            var useRegex = $("#regex11").prop("checked");
+            var pattern;
+
+            try {
+                pattern = useRegex
+                    ? new RegExp(keyword, "i")
+                    : new RegExp(keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+
+                $("#r11").text("");
+
+                $("#table11 tr").each(function () {
+                    var text = $(this).text();
+                    $(this).toggle(pattern.test(text));
+                });
+            }
+            catch (e) {
+                $("#r11").text("Regex không hợp lệ");
+                $("#table11 tr").show();
+            }
+        }
+
+        $("#search11, #regex11").on("input change", filter11);
+
+
+        var original12 = $("#b12").val();
+        var hidden12 = false;
+
+        $("#btn12").on("click", function () {
+            if (!hidden12) {
+                var str = original12;
+
+                str = str.replace(
+                    /(\S)\\S*(@[\w.-]+\.\w+)/g,
+                    "$1***$2"
+                );
+
+                str = str.replace(
+                    /(?<!\d)(0\d{2})\d{4}(\d{3})(?!\d)/g,
+                    "$1****$2"
+                );
+
+                $("#b12").val(str);
+                $(this).text("Hiện lại");
+                hidden12 = true;
+            }
+            else {
+                $("#b12").val(original12);
+                $(this).text("Ẩn thông tin");
+                hidden12 = false;
+            }
+        });
+
+
+        function createSlug(str) {
+            str = str.toLowerCase().trim();
+
+            str = str.replace(/đ/g, "d");
+
+            str = str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+            str = str.replace(/[^a-z0-9]+/g, "-");
+
+            return str.replace(/^-+|-+$/g, "");
+        }
+
+        $("#b13").on("input", function () {
+            $("#slug13").text(createSlug($(this).val()));
+        });
+
+        $("#copy13").on("click", function () {
+            navigator.clipboard.writeText($("#slug13").text());
+            alert("Đã sao chép slug");
+        });
+
+
+        function format14(number) {
+            return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        $("#btn14").on("click", function () {
+            var lines = $("#b14").val().split("\n");
+
+            var total = 0;
+            var errors = [];
+            var html = "<table><tr><th>STT</th><th>Tên</th><th>SL</th><th>Đơn giá</th><th>Thành tiền</th></tr>";
+
+            var stt = 0;
+
+            lines.forEach(function (line, index) {
+                var pattern = /^\s*(.+?)\s+x\s*(\d+)\s*-\s*([\d.]+)đ\s*$/i;
+                var match = pattern.exec(line);
+
+                if (match) {
+                    var name = match[1].trim();
+                    var quantity = Number(match[2]);
+                    var price = Number(match[3].replace(/\./g, ""));
+                    var money = quantity * price;
+
+                    total += money;
+                    stt++;
+
+                    html += "<tr><td>" + stt + "</td><td>" + name +
+                        "</td><td>" + quantity + "</td><td>" +
+                        format14(price) + "</td><td>" +
+                        format14(money) + "</td></tr>";
+                }
+                else if (line.trim() !== "") {
+                    errors.push("Dòng " + (index + 1) + ": " + line);
+                }
+            });
+
+            html += "<tr><th colspan='4'>Tổng cộng</th><th>" +
+                format14(total) + "</th></tr></table>";
+
+            if (errors.length > 0) {
+                html += "<h4>Dòng lỗi (" + errors.length + ")</h4><ul>";
+
+                errors.forEach(function (error) {
+                    html += "<li>" + error + "</li>";
+                });
+
+                html += "</ul>";
+            }
+
+            $("#r14").html(html);
+        });
+
+
+
+        function check15() {
+            var sv = $("#sv15").val();
+            var name = $("#name15").val();
+            var email = $("#email15").val();
+            var phone = $("#phone15").val().replace(/\D/g, "");
+            var pass = $("#pass15").val();
+            var repass = $("#repass15").val();
+
+            var validSV = /^\d{10}$/.test(sv);
+            var validName = name.trim() !== "";
+            var validEmail = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email);
+            var validPhone = /^0[35789]\d{8}$/.test(phone);
+
+            var checks = [
+                /.{8,}/.test(pass),
+                /[a-z]/.test(pass),
+                /[A-Z]/.test(pass),
+                /\d/.test(pass),
+                /[^a-zA-Z0-9]/.test(pass)
+            ];
+
+            var validPass = checks.every(Boolean);
+            var validRepass = repass !== "" && repass === pass;
+
+            $("#rsv15").text(validSV ? "" : "Mã SV phải gồm 10 chữ số");
+            $("#rn15").text(validName ? "" : "Vui lòng nhập họ tên");
+            $("#re15").text(validEmail ? "" : "Email không hợp lệ");
+            $("#rp15").text(validPhone ? "" : "Số điện thoại không hợp lệ");
+            $("#rpass15").text(validPass ? "" : "Mật khẩu chưa đủ 5 tiêu chí");
+            $("#rr15").text(validRepass ? "" : "Mật khẩu không trùng khớp");
+
+            $("#register15").prop("disabled",
+                !(validSV && validName && validEmail &&
+                    validPhone && validPass && validRepass));
+        }
+
+        $("#form15").on("input", "input", function () {
+            if (this.id === "name15") {
+
+            }
+
+            if (this.id === "sv15") {
+                var value = $(this).val().replace(/\D/g, "");
+                $(this).val(value);
+            }
+
+            if (this.id === "phone15") {
+                var value = $(this).val().replace(/\D/g, "").slice(0, 10);
+                var formatted = value.replace(/^(\d{4})(\d{0,3})(\d{0,3})$/, function (m, a, b, c) {
+                    return a + (b ? " " + b : "") + (c ? " " + c : "");
+                });
+                $(this).val(formatted);
+            }
+
+            check15();
+        });
+
+        $("#name15").on("blur", function () {
+            var str = $(this).val().toLowerCase().trim();
+            str = str.replace(/\s+/g, " ");
+
+            str = str.replace(/\p{Ll}/gu, function (char, index) {
+                if (index === 0 || str[index - 1] === " ") {
+                    return char.toLocaleUpperCase("vi-VN");
+                }
+                return char;
+            });
+
+            $(this).val(str);
+            check15();
+        });
+
+        $("#form15").on("submit", function (e) {
+            e.preventDefault();
+
+            check15();
+
+            if (!$("#register15").prop("disabled")) {
+                var name = $("#name15").val();
+
+                $("#success15").text("Đăng ký thành công! Xin chào " + name);
+
+                this.reset();
+                check15();
+            }
+        });
+
+        check15();
+
+    </script>
+
+</body>
+
+</html>

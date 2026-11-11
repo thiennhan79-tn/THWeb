@@ -1,0 +1,1306 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Homepage</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #303640;
+            background: white;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+        }
+
+        .container {
+            width: 1170px;
+            max-width: 90%;
+            margin: auto;
+        }
+
+        header {
+            height: 60px;
+            background: white;
+        }
+
+        .header-container {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav a {
+            font-size: 13px;
+            color: #62676d;
+        }
+
+        .nav a:hover {
+            color: #222;
+        }
+
+        .logo {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .logo img {
+            width: 105px;
+            height: auto;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .search {
+            width: 190px;
+            height: 34px;
+            border: 1px solid #dfe2e5;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        .search-icon {
+            width: 13px;
+            height: 13px;
+            border: 1.5px solid #b7bcc2;
+            border-radius: 50%;
+            margin-right: 8px;
+            position: relative;
+        }
+
+        .search-icon::after {
+            content: "";
+            width: 5px;
+            height: 1.5px;
+            background: #b7bcc2;
+            position: absolute;
+            right: -4px;
+            bottom: -2px;
+            transform: rotate(45deg);
+        }
+
+        .search input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 11px;
+        }
+
+        .search input::placeholder {
+            color: #b7bcc2;
+        }
+
+        .header-cart img {
+            width: 73px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .header-user img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+
+        .hero {
+            width: 100%;
+            height: 505px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero>img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: max(5%, calc((100% - 1170px) / 2));
+            transform: translateY(-50%);
+            width: 430px;
+        }
+
+        .hero-content h1 {
+            font-size: 46px;
+            line-height: 1.1;
+            margin-bottom: 17px;
+            color: #303640;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            line-height: 1.55;
+            color: #4e545c;
+            margin-bottom: 24px;
+        }
+
+        .green-button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 150px;
+            height: 44px;
+            background: #49a982;
+            color: white;
+            border-radius: 3px;
+            font-size: 14px;
+            padding: 0 25px;
+        }
+
+        .green-button:hover {
+            background: #3e9773;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            font-weight: 700;
+            color: #303640;
+        }
+
+        .products {
+            padding: 100px 0 85px;
+        }
+
+        .product-tabs {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 27px;
+            margin-bottom: 45px;
+        }
+
+        .tab-active {
+            min-width: 125px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #49a982;
+            color: white;
+            border-radius: 2px;
+            font-size: 12px;
+        }
+
+        .tab-link {
+            font-size: 12px;
+            color: #49a982;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+
+        .product-card {
+            min-width: 0;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 290px;
+            background: #f8f8f8;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image>img {
+            width: 88%;
+            height: 88%;
+            object-fit: contain;
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #f3c35f;
+            color: #a67318;
+            font-size: 9px;
+            border-radius: 15px;
+            padding: 6px 10px;
+            z-index: 2;
+        }
+
+        .product-info {
+            padding-top: 15px;
+        }
+
+        .product-info h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .product-info p {
+            font-size: 11px;
+            color: #767b83;
+            margin-bottom: 13px;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .price strong {
+            font-size: 25px;
+        }
+
+        .old-price {
+            font-size: 12px;
+            color: #999fa6;
+            text-decoration: line-through;
+        }
+
+        .add-cart img {
+            width: 39px;
+            height: 39px;
+            object-fit: contain;
+        }
+
+        .event-promotion {
+            padding: 55px 0 90px;
+        }
+
+        .event-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 45px;
+        }
+
+        .event-header .see-all {
+            position: absolute;
+            right: 20px;
+            color: #49a982;
+            font-size: 11px;
+        }
+
+        .promotion-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .promotion-card {
+            height: 280px;
+            position: relative;
+            overflow: hidden;
+            background: #f3f3f3;
+        }
+
+        .promotion-card>img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .promotion-text {
+            position: absolute;
+            left: 32px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 190px;
+        }
+
+        .promotion-text h3 {
+            font-size: 25px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .promotion-text p {
+            font-size: 13px;
+            line-height: 1.4;
+            color: #62676d;
+            margin-bottom: 12px;
+        }
+
+        .promotion-text .green-button {
+            min-width: 100px;
+            height: 34px;
+            font-size: 11px;
+            padding: 0 18px;
+        }
+
+        .story {
+            padding-top: 10px;
+        }
+
+        .story-heading {
+            position: relative;
+            margin-bottom: 45px;
+        }
+
+        .story-heading .see-all {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #49a982;
+            font-size: 11px;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 510px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-image>img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .watch-video {
+            position: absolute;
+            right: 95px;
+            bottom: 45px;
+            height: 40px;
+            padding: 0 22px;
+            background: #202630;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+        }
+
+        .play {
+            font-size: 11px;
+        }
+
+        .whats-new {
+            padding: 110px 0;
+        }
+
+        .news-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .news-intro h2 {
+            font-size: 39px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .news-intro p {
+            width: 260px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #62676d;
+            margin-bottom: 20px;
+        }
+
+        .explore-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #62ae8d;
+            height: 39px;
+            padding: 0 18px;
+            color: #49a982;
+            font-size: 11px;
+        }
+
+        .news-arrows {
+            display: inline-flex;
+            align-items: center;
+            gap: 17px;
+            margin-left: 55px;
+        }
+
+        .news-arrows img {
+            width: 31px;
+            height: 31px;
+            object-fit: contain;
+        }
+
+        .news-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .news-card {
+            border: 1px solid #e4e5e7;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 17px;
+        }
+
+        .news-content h3 {
+            font-size: 17px;
+            line-height: 1.35;
+            margin-bottom: 15px;
+        }
+
+        .date {
+            font-size: 10px;
+            color: #7d8289;
+        }
+
+        .instagram {
+            padding: 25px 0 110px;
+        }
+
+        .instagram h2 {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 7px;
+        }
+
+        .instagram-user {
+            text-align: center;
+            font-size: 13px;
+            color: #81868c;
+            margin-bottom: 38px;
+        }
+
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 7px;
+        }
+
+        .instagram-grid img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+
+        footer {
+            background: #1f252e;
+            color: white;
+            padding: 80px 0 55px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 150px 160px 220px 1fr;
+            gap: 40px;
+        }
+
+        .footer-column h3,
+        .newsletter h3 {
+            font-size: 17px;
+            margin-bottom: 24px;
+        }
+
+        .footer-column a,
+        .footer-column p {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 17px;
+            color: #eef0f2;
+        }
+
+        .footer-column strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .language {
+            width: 105px;
+            height: 34px;
+            border: 1px solid #878d96;
+            border-radius: 4px;
+            background: transparent;
+            color: white;
+            padding: 0 10px;
+            font-size: 11px;
+        }
+
+        .language option {
+            color: black;
+        }
+
+        .newsletter {
+            padding-left: 25px;
+        }
+
+        .newsletter>p {
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .subscribe {
+            height: 43px;
+            display: flex;
+            border: 1px solid #737983;
+            border-radius: 4px;
+            overflow: hidden;
+            max-width: 410px;
+        }
+
+        .email-input {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 14px;
+        }
+
+        .mail-icon {
+            width: 16px;
+            height: 12px;
+            border: 1.5px solid #d9dde2;
+            position: relative;
+        }
+
+        .email-input input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: white;
+            font-size: 12px;
+        }
+
+        .email-input input::placeholder {
+            color: #ced1d6;
+        }
+
+        .subscribe button {
+            width: 110px;
+            border: none;
+            background: #49a982;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .social {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .social img {
+            width: 19px;
+            height: 19px;
+            object-fit: contain;
+        }
+
+        .copyright {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            font-size: 10px;
+            color: #d9dde1;
+        }
+
+        @media (max-width: 1000px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .instagram-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .news-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .news-intro p {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .nav {
+                display: none;
+            }
+
+            .logo {
+                position: static;
+                transform: none;
+            }
+
+            .search {
+                display: none;
+            }
+
+            .hero {
+                height: 400px;
+            }
+
+            .hero-content {
+                left: 7%;
+                width: 70%;
+            }
+
+            .hero-content h1 {
+                font-size: 35px;
+            }
+
+            .promotion-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .instagram-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter {
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-container">
+
+            <nav class="nav">
+                <a href="#">Shop</a>
+                <a href="#">Offers</a>
+                <a href="#">Our story</a>
+                <a href="#">Blog</a>
+            </nav>
+
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Logo">
+            </a>
+
+            <div class="header-right">
+
+                <div class="search">
+                    <span class="search-icon"></span>
+                    <input type="text" placeholder="Search product...">
+                </div>
+
+                <a href="#" class="header-cart">
+                    <img src="images/cart.png" alt="Cart">
+                </a>
+
+                <a href="#" class="header-user">
+                    <img src="images/user.png" alt="User">
+                </a>
+
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+
+        <img src="images/banner.png" alt="Gift for your skin">
+
+        <div class="hero-content">
+
+            <h1>Gift for your skin</h1>
+
+            <p>
+                Aliquip fugiat ipsum nostrud ex et eu incididunt
+                quis minim dolore excepteur voluptate
+            </p>
+
+            <a href="#" class="green-button">
+                Shop Now
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="products">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Our products
+            </h2>
+
+            <div class="product-tabs">
+
+                <a href="#" class="tab-active">
+                    Best-sellers
+                </a>
+
+                <a href="#" class="tab-link">
+                    New products
+                </a>
+
+            </div>
+
+            <div class="product-grid">
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="badge">
+                            Best-seller
+                        </span>
+
+                        <img src="images/Image 1.png" alt="Product 1">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Product title</h3>
+
+                        <p>Labore sint ipsum dolore mollit</p>
+
+                        <div class="product-bottom">
+
+                            <div class="price">
+                                <strong>$32</strong>
+                                <span class="old-price">$42</span>
+                            </div>
+
+                            <a href="#" class="add-cart">
+                                <img src="images/Button 1 (1).png" alt="Add cart">
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="badge">
+                            Best-seller
+                        </span>
+
+                        <img src="images/Image 1 (1).png" alt="Product 2">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Product title</h3>
+
+                        <p>Labore sint ipsum dolore mollit</p>
+
+                        <div class="product-bottom">
+
+                            <div class="price">
+                                <strong>$22</strong>
+                                <span class="old-price">$28</span>
+                            </div>
+
+                            <a href="#" class="add-cart">
+                                <img src="images/Button 1 (2).png" alt="Add cart">
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="badge">
+                            Best-seller
+                        </span>
+
+                        <img src="images/Image 1 (2).png" alt="Product 3">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Product title</h3>
+
+                        <p>Labore sint ipsum dolore mollit</p>
+
+                        <div class="product-bottom">
+
+                            <div class="price">
+                                <strong>$18</strong>
+                                <span class="old-price">$26</span>
+                            </div>
+
+                            <a href="#" class="add-cart">
+                                <img src="images/Button 1 (3).png" alt="Add cart">
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="badge">
+                            Best-seller
+                        </span>
+
+                        <img src="images/Image 1 (3).png" alt="Product 4">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Product title</h3>
+
+                        <p>Labore sint ipsum dolore mollit</p>
+
+                        <div class="product-bottom">
+
+                            <div class="price">
+                                <strong>$48</strong>
+                                <span class="old-price">$56</span>
+                            </div>
+
+                            <a href="#" class="add-cart">
+                                <img src="images/Button 1.png" alt="Add cart">
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="event-promotion">
+
+        <div class="container">
+
+            <div class="event-header">
+
+                <h2 class="section-title">
+                    Event promotion
+                </h2>
+
+                <a href="#" class="see-all">
+                    See all
+                </a>
+
+            </div>
+
+            <div class="promotion-grid">
+
+                <div class="promotion-card">
+
+                    <img src="images/Image 1 (4).png" alt="Relaxing and Pampering">
+
+                    <div class="promotion-text">
+
+                        <h3>
+                            Relaxing &<br>
+                            Pampering
+                        </h3>
+
+                        <p>
+                            Pariatur ad nisi ex tempor
+                            ea dolor
+                        </p>
+
+                        <a href="#" class="green-button">
+                            Explore
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="promotion-card">
+
+                    <img src="images/Image 1 (5).png" alt="Smooth and Bright Skin">
+
+                    <div class="promotion-text">
+
+                        <h3>
+                            Smooth &<br>
+                            Bright Skin
+                        </h3>
+
+                        <p>
+                            Pariatur ad nisi ex tempor
+                            ea dolor
+                        </p>
+
+                        <a href="#" class="green-button">
+                            Explore
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="story">
+
+        <div class="container story-heading">
+
+            <h2 class="section-title">
+                Our story
+            </h2>
+
+            <a href="#" class="see-all">
+                See all
+            </a>
+
+        </div>
+
+        <div class="story-image">
+
+            <img src="images/Image 1 (6).png" alt="Our story">
+
+            <a href="#" class="watch-video">
+
+                Watch video
+
+                <span class="play">
+                    ▶
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="whats-new">
+
+        <div class="container news-layout">
+
+            <div class="news-intro">
+
+                <h2>
+                    Read what’s<br>
+                    new
+                </h2>
+
+                <p>
+                    Veniam fugiat consequat minim mollit
+                    esse duis in voluptate ut non minim
+                    reprehenderit offici
+                </p>
+
+                <a href="#" class="explore-outline">
+                    Explore more
+                </a>
+
+                <div class="news-arrows">
+
+                    <a href="#">
+                        <img src="images/Button 1 (4).png" alt="Previous">
+                    </a>
+
+                    <a href="#">
+                        <img src="images/Button 1 (5).png" alt="Next">
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="news-cards">
+
+                <article class="news-card">
+
+                    <img src="images/Image 1 (7).png" alt="News">
+
+                    <div class="news-content">
+
+                        <h3>
+                            Aliqua officia minim nulla
+                            qui sunt anim. Aute in ull
+                        </h3>
+
+                        <span class="date">
+                            Oct 12, 2022
+                        </span>
+
+                    </div>
+
+                </article>
+
+                <article class="news-card">
+
+                    <img src="images/Image 1 (8).png" alt="News">
+
+                    <div class="news-content">
+
+                        <h3>
+                            Adipisicing elit proident in
+                            elit magna deserunt ali
+                        </h3>
+
+                        <span class="date">
+                            Oct 12, 2022
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="instagram">
+
+        <div class="container">
+
+            <h2>Instagram</h2>
+
+            <p class="instagram-user">
+                @yourinstagram_offical
+            </p>
+
+            <div class="instagram-grid">
+
+                <img src="images/Image 1 (9).png" alt="Instagram 1">
+
+                <img src="images/Image 1 (10).png" alt="Instagram 2">
+
+                <img src="images/Image 1 (11).png" alt="Instagram 3">
+
+                <img src="images/Image 1 (12).png" alt="Instagram 4">
+
+                <img src="images/Image 1 (13).png" alt="Instagram 5">
+
+                <img src="images/Image 1 (14).png" alt="Instagram 6">
+
+                <img src="images/Image 1 (15).png" alt="Instagram 7">
+
+                <img src="images/Image 1 (16).png" alt="Instagram 8">
+
+                <img src="images/Image 1 (17).png" alt="Instagram 9">
+
+                <img src="images/Image 1 (18).png" alt="Instagram 10">
+
+                <img src="images/Image 1 (19).png" alt="Instagram 11">
+
+                <img src="images/Image 1 (20).png" alt="Instagram 12">
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <div class="container footer-container">
+
+            <div class="footer-column">
+
+                <h3>About</h3>
+
+                <a href="#">Home</a>
+
+                <a href="#">Shop</a>
+
+                <a href="#">Our story</a>
+
+                <a href="#">Blogs</a>
+
+                <select class="language">
+
+                    <option>English</option>
+
+                    <option>Vietnamese</option>
+
+                </select>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Help</h3>
+
+                <a href="#">Shipping & Returns</a>
+
+                <a href="#">Track Order</a>
+
+                <a href="#">FAQs</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Contact</h3>
+
+                <p>Phone:</p>
+
+                <strong>(+1) 123 456 7893</strong>
+
+                <p>Email:</p>
+
+                <strong>name@email.com</strong>
+
+            </div>
+
+            <div class="newsletter">
+
+                <h3>Receive new promotions</h3>
+
+                <p>
+                    Duis ea tempor commodo amet reprehende
+                </p>
+
+                <div class="subscribe">
+
+                    <div class="email-input">
+
+                        <span class="mail-icon"></span>
+
+                        <input type="email" placeholder="Input your email">
+
+                    </div>
+
+                    <button>
+                        Subscribe
+                    </button>
+
+                </div>
+
+                <div class="social">
+
+                    <a href="#">
+                        <img src="images/Twitter 1.png" alt="Twitter">
+                    </a>
+
+                    <a href="#">
+                        <img src="images/Facebook 1.png" alt="Facebook">
+                    </a>
+
+                    <a href="#">
+                        <img src="images/LinkedIn 1.png" alt="LinkedIn">
+                    </a>
+
+                    <a href="#">
+                        <img src="images/YouTube 1.png" alt="YouTube">
+                    </a>
+
+                </div>
+
+                <div class="copyright">
+
+                    <span>© 2022 Brand, Inc.</span>
+
+                    <span>•</span>
+
+                    <span>Privacy</span>
+
+                    <span>•</span>
+
+                    <span>Terms</span>
+
+                    <span>•</span>
+
+                    <span>Sitemap</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
+```

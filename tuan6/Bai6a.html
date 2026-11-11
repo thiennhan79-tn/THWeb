@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kiểm tra biểu mẫu</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <h2>Thông tin đặt hàng</h2>
+
+    <form id="checkout-form">
+        <input type="text" name="fullname" placeholder="Họ tên">
+        <br><br>
+
+        <input type="email" name="email" placeholder="Email">
+        <br><br>
+
+        <input type="tel" name="phone" placeholder="Số điện thoại">
+        <br><br>
+
+        <button type="submit">Đặt hàng</button>
+    </form>
+
+    <div id="form-errors"></div>
+
+    <script>
+        $(function () {
+            $("#checkout-form").on("submit", function (e) {
+                e.preventDefault();
+
+                $("#form-errors").empty();
+
+                let errors = [];
+
+                const fullname = $("input[name='fullname']").val().trim();
+                const email = $("input[name='email']").val().trim();
+                const phone = $("input[name='phone']").val().trim();
+
+                if (fullname === "") {
+                    errors.push("Vui lòng nhập họ tên.");
+                }
+
+                if (!/^\S+@\S+\.\S+$/.test(email)) {
+                    errors.push("Email không hợp lệ.");
+                }
+
+                if (!/^0\d{9}$/.test(phone)) {
+                    errors.push("Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 0.");
+                }
+
+                if (errors.length > 0) {
+                    errors.forEach(function (err) {
+                        $("#form-errors").append(
+                            `<p style="color:red">• ${err}</p>`
+                        );
+                    });
+                    return;
+                }
+
+                alert("Đặt hàng thành công!");
+                console.log({ fullname, email, phone });
+
+                this.reset();
+            });
+        });
+    </script>
+</body>
+
+</html>

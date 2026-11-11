@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài thực hành JavaScript</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f5f5f5;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .content {
+            width: 80%;
+            margin: auto;
+        }
+
+        .box {
+            background-color: white;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            color: #444;
+            margin-top: 0;
+        }
+
+        button {
+            padding: 6px 12px;
+            margin: 3px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 7px;
+            margin: 3px;
+        }
+
+        #myBox {
+            width: 140px;
+            height: 80px;
+            background-color: #8ab6d6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .delete {
+            margin-left: 10px;
+            color: red;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="content">
+        <h1>BÀI THỰC HÀNH JAVASCRIPT</h1>
+
+        <div class="box">
+            <h3>1. Thay đổi màu chữ</h3>
+            <button id="btnRed">Đỏ</button>
+            <button id="btnBlue">Xanh dương</button>
+            <button id="btnGreen">Xanh lá</button>
+            <p id="textColor">Đây là đoạn văn bản dùng để thử đổi màu.</p>
+        </div>
+
+        <div class="box">
+            <h3>2. Ẩn và hiện phần tử</h3>
+            <button id="btnHide">Ẩn / Hiện</button>
+            <div id="myBox">Nội dung mẫu</div>
+        </div>
+
+        <div class="box">
+            <h3>3. Đếm số lần nhấn nút</h3>
+            <button id="btnClick">Nhấn vào đây</button>
+            <p>Số lần nhấn: <span id="result">0</span></p>
+        </div>
+
+        <div class="box">
+            <h3>4. Thay đổi nội dung</h3>
+            <input type="text" id="inputText" placeholder="Nhập nội dung mới">
+            <button id="btnChange">Cập nhật</button>
+            <p id="showText">Nội dung ban đầu</p>
+        </div>
+
+        <div class="box">
+            <h3>5. Thay đổi màu nền</h3>
+            <button id="btnPink">Hồng</button>
+            <button id="btnYellow">Vàng</button>
+            <button id="btnGray">Xám</button>
+            <button id="btnWhite">Mặc định</button>
+        </div>
+
+        <div class="box">
+            <h3>6 và 7. Thêm / xóa công việc</h3>
+            <input type="text" id="workInput" placeholder="Nhập công việc">
+            <button id="btnAdd">Thêm</button>
+            <ul id="workList"></ul>
+        </div>
+
+        <div class="box">
+            <h3>8. Đếm số ký tự</h3>
+            <input type="text" id="countInput" placeholder="Nhập nội dung">
+            <p>Số ký tự: <span id="countText">0</span></p>
+        </div>
+
+        <div class="box">
+            <h3>9. Thay đổi chữ khi rê chuột</h3>
+            <p id="hoverText">Bạn hãy rê chuột vào dòng chữ này.</p>
+        </div>
+
+        <div class="box">
+            <h3>10. Kiểm tra form</h3>
+            <form id="myForm">
+                <input type="text" id="userName" placeholder="Nhập họ tên">
+                <button type="submit">Gửi</button>
+            </form>
+            <p id="formResult"></p>
+        </div>
+    </div>
+
+    <script>
+
+        var textColor = document.getElementById("textColor");
+
+        document.getElementById("btnRed").onclick = function () {
+            textColor.style.color = "red";
+        };
+
+        document.getElementById("btnBlue").onclick = function () {
+            textColor.style.color = "blue";
+        };
+
+        document.getElementById("btnGreen").onclick = function () {
+            textColor.style.color = "green";
+        };
+
+
+        var myBox = document.getElementById("myBox");
+
+        document.getElementById("btnHide").onclick = function () {
+            if (myBox.style.display == "none") {
+                myBox.style.display = "flex";
+            } else {
+                myBox.style.display = "none";
+            }
+        };
+
+
+        var click = 0;
+
+        document.getElementById("btnClick").onclick = function () {
+            click = click + 1;
+            document.getElementById("result").innerText = click;
+        };
+
+
+        document.getElementById("btnChange").onclick = function () {
+            var value = document.getElementById("inputText").value;
+            document.getElementById("showText").innerText = value;
+        };
+
+
+        document.getElementById("btnPink").onclick = function () {
+            document.body.style.backgroundColor = "#f8dede";
+        };
+
+        document.getElementById("btnYellow").onclick = function () {
+            document.body.style.backgroundColor = "#fff2b2";
+        };
+
+        document.getElementById("btnGray").onclick = function () {
+            document.body.style.backgroundColor = "#dddddd";
+        };
+
+        document.getElementById("btnWhite").onclick = function () {
+            document.body.style.backgroundColor = "#f5f5f5";
+        };
+
+
+        var workInput = document.getElementById("workInput");
+        var workList = document.getElementById("workList");
+
+        document.getElementById("btnAdd").onclick = function () {
+            var work = workInput.value;
+
+            if (work.trim() != "") {
+                var li = document.createElement("li");
+                li.innerText = work;
+
+                var btnDelete = document.createElement("button");
+                btnDelete.innerText = "Xóa";
+                btnDelete.className = "delete";
+
+                btnDelete.onclick = function () {
+                    workList.removeChild(li);
+                };
+
+                li.appendChild(btnDelete);
+                workList.appendChild(li);
+                workInput.value = "";
+            }
+        };
+
+
+        document.getElementById("countInput").oninput = function () {
+            var length = this.value.length;
+            document.getElementById("countText").innerText = length;
+        };
+
+        var hoverText = document.getElementById("hoverText");
+
+        hoverText.onmouseover = function () {
+            hoverText.style.fontWeight = "bold";
+            hoverText.style.fontStyle = "italic";
+        };
+
+        hoverText.onmouseout = function () {
+            hoverText.style.fontWeight = "normal";
+            hoverText.style.fontStyle = "normal";
+        };
+
+
+        document.getElementById("myForm").onsubmit = function (event) {
+            event.preventDefault();
+
+            var name = document.getElementById("userName").value;
+            var formResult = document.getElementById("formResult");
+
+            if (name.trim() == "") {
+                formResult.innerText = "Vui lòng nhập họ tên!";
+                formResult.className = "error";
+            } else {
+                formResult.innerText = "Gửi thông tin thành công!";
+                formResult.className = "success";
+            }
+        };
+    </script>
+</body>
+
+</html>
